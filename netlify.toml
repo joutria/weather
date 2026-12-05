@@ -1,0 +1,14 @@
+# Configuración de Netlify para la app actual (Vite). Tiene prioridad sobre la del panel de Netlify,
+# que seguía apuntando a la versión antigua (Create React App, carpeta build/).
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# app de una sola página: todas las rutas sirven index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
