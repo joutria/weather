@@ -1,0 +1,7 @@
+packages:
+  - '.'
+# esbuild necesita su script de instalación (pnpm 10: onlyBuiltDependencies · pnpm 11: allowBuilds)
+onlyBuiltDependencies:
+  - esbuild
+allowBuilds:
+  esbuild: true

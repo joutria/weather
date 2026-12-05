@@ -20,7 +20,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       
       - name: Install pnpm
         uses: pnpm/action-setup@v4
@@ -47,10 +47,13 @@ jobs:
         run: pnpm build
       
       - name: Install Vercel CLI
+        if: github.event_name == 'push'
         run: pnpm add -g vercel
       
       - name: Pull Vercel Environment
+        if: github.event_name == 'push'
         run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
       
       - name: Deploy to Vercel
+        if: github.event_name == 'push'
         run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
